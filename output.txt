@@ -1,0 +1,12 @@
+LD_LIBRARY_PATH=../FreeImage/Dist:$LD_LIBRARY_PATH \
+./bin/imageRotationNPP --input data/Lena.png --output data/Lena_rotated.png
+./bin/imageRotationNPP Starting...
+
+GPU Device 0: "Ada" with compute capability 8.9
+
+NPP Library Version 11.3.3
+  CUDA Driver  Version: 12.6
+  CUDA Runtime Version: 11.3
+  Device 0: <             Ada >, Compute SM 8.9 detected
+nppiRotate opened: <data/Lena.png> successfully!
+Saved image: data/Lena_rotated.png
