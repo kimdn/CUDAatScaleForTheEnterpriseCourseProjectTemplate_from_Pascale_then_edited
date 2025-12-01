@@ -1,123 +1,131 @@
-# Image Rotation using NVIDIA NPP with CUDA
+# Image Loading Benchmark: CPU vs GPU
 
-## Overview
+Benchmark script to compare image loading performance between CPU and GPU.
 
-This project demonstrates the use of NVIDIA Performance Primitives (NPP) library with CUDA to perform image rotation. The goal is to utilize GPU acceleration to efficiently rotate a given image by a specified angle, leveraging the computational power of modern GPUs. The project is a part of the CUDA at Scale for the Enterprise course and serves as a template for understanding how to implement basic image processing operations using CUDA and NPP.
-
-## Code Organization
-
-```bin/```
-This folder should hold all binary/executable code that is built automatically or manually. Executable code should have use the .exe extension or programming language-specific extension.
-
-```data/```
-This folder should hold all example data in any format. If the original data is rather large or can be brought in via scripts, this can be left blank in the respository, so that it doesn't require major downloads when all that is desired is the code/structure.
-
-```lib/```
-Any libraries that are not installed via the Operating System-specific package manager should be placed here, so that it is easier for inclusion/linking.
-
-```src/```
-The source code should be placed here in a hierarchical fashion, as appropriate.
-
-```README.md```
-This file should hold the description of the project so that anyone cloning or deciding if they want to clone this repository can understand its purpose to help with their decision.
-
-```INSTALL```
-This file should hold the human-readable set of instructions for installing the code so that it can be executed. If possible it should be organized around different operating systems, so that it can be done by as many people as possible with different constraints.
-
-```Makefile or CMAkeLists.txt or build.sh```
-There should be some rudimentary scripts for building your project's code in an automatic fashion.
-
-```run.sh```
-An optional script used to run your executable code, either with or without command-line arguments.
-
-## Key Concepts
-
-Performance Strategies, Image Processing, NPP Library
-
-## Supported SM Architectures
-
-[SM 3.5 ](https://developer.nvidia.com/cuda-gpus)  [SM 3.7 ](https://developer.nvidia.com/cuda-gpus)  [SM 5.0 ](https://developer.nvidia.com/cuda-gpus)  [SM 5.2 ](https://developer.nvidia.com/cuda-gpus)  [SM 6.0 ](https://developer.nvidia.com/cuda-gpus)  [SM 6.1 ](https://developer.nvidia.com/cuda-gpus)  [SM 7.0 ](https://developer.nvidia.com/cuda-gpus)  [SM 7.2 ](https://developer.nvidia.com/cuda-gpus)  [SM 7.5 ](https://developer.nvidia.com/cuda-gpus)  [SM 8.0 ](https://developer.nvidia.com/cuda-gpus)  [SM 8.6 ](https://developer.nvidia.com/cuda-gpus)
-
-## Supported OSes
-
-Linux, Windows
-
-## Supported CPU Architecture
-
-x86_64, ppc64le, armv7l
-
-## CUDA APIs involved
-
-## Dependencies needed to build/run
-[FreeImage](../../README.md#freeimage), [NPP](../../README.md#npp)
-
-## Prerequisites
-
-Download and install the [CUDA Toolkit 11.4](https://developer.nvidia.com/cuda-downloads) for your corresponding platform.
-Make sure the dependencies mentioned in [Dependencies]() section above are installed.
-
-## Build and Run
-
-### Windows
-The Windows samples are built using the Visual Studio IDE. Solution files (.sln) are provided for each supported version of Visual Studio, using the format:
-```
-*_vs<version>.sln - for Visual Studio <version>
-```
-Each individual sample has its own set of solution files in its directory:
-
-To build/examine all the samples at once, the complete solution files should be used. To build/examine a single sample, the individual sample solution files should be used.
-> **Note:** Some samples require that the Microsoft DirectX SDK (June 2010 or newer) be installed and that the VC++ directory paths are properly set up (**Tools > Options...**). Check DirectX Dependencies section for details."
-
-### Linux
-The Linux samples are built using makefiles. To use the makefiles, change the current directory to the sample directory you wish to build, and run make:
-```
-$ cd <sample_dir>
-$ make
-```
-The samples makefiles can take advantage of certain options:
-*  **TARGET_ARCH=<arch>** - cross-compile targeting a specific architecture. Allowed architectures are x86_64, ppc64le, armv7l.
-    By default, TARGET_ARCH is set to HOST_ARCH. On a x86_64 machine, not setting TARGET_ARCH is the equivalent of setting TARGET_ARCH=x86_64.<br/>
-`$ make TARGET_ARCH=x86_64` <br/> `$ make TARGET_ARCH=ppc64le` <br/> `$ make TARGET_ARCH=armv7l` <br/>
-    See [here](http://docs.nvidia.com/cuda/cuda-samples/index.html#cross-samples) for more details.
-*   **dbg=1** - build with debug symbols
-    ```
-    $ make dbg=1
-    ```
-*   **SMS="A B ..."** - override the SM architectures for which the sample will be built, where `"A B ..."` is a space-delimited list of SM architectures. For example, to generate SASS for SM 50 and SM 60, use `SMS="50 60"`.
-    ```
-    $ make SMS="50 60"
-    ```
-
-*  **HOST_COMPILER=<host_compiler>** - override the default g++ host compiler. See the [Linux Installation Guide](http://docs.nvidia.com/cuda/cuda-installation-guide-linux/index.html#system-requirements) for a list of supported host compilers.
-```
-    $ make HOST_COMPILER=g++
-```
-
-
-## Running the Program
-After building the project, you can run the program using the following command:
+## Installation
 
 ```bash
-Copy code
-make run
+# Basic requirements
+pip install opencv-python numpy
+
+# For GPU support (requires CUDA)
+pip install cupy-cuda12x  # Replace 12x with your CUDA version (11x, 12x, etc.)
 ```
 
-This command will execute the compiled binary, rotating the input image (Lena.png) by 45 degrees, and save the result as Lena_rotated.png in the data/ directory.
+## Usage
 
-If you wish to run the binary directly with custom input/output files, you can use:
+### Basic Usage
 
 ```bash
-- Copy code
-./bin/imageRotationNPP --input data/Lena.png --output data/Lena_rotated.png
+python image_benchmark.py -i path/to/images
 ```
 
-- Cleaning Up
-To clean up the compiled binaries and other generated files, run:
-
+### Options
 
 ```bash
-- Copy code
-make clean
+# CPU only (no GPU benchmark)
+python image_benchmark.py -i images_folder --cpu-only
+
+# Quiet mode (less verbose output)
+python image_benchmark.py -i images_folder -q
 ```
 
-This will remove all files in the bin/ directory.
+## Example Output
+
+```
+🔍 Searching for images...
+✓ Found 100 images
+
+============================================================
+🖥️  CPU Image Loading Benchmark
+============================================================
+  Loaded 10/100 images...
+  Loaded 20/100 images...
+  ...
+✓ Loaded 100 images
+⏱️  Total time: 2.3456 seconds
+📊 Average time per image: 0.0235 seconds
+🚀 Images per second: 42.65
+
+============================================================
+🎮 GPU Image Loading Benchmark
+============================================================
+  Loaded 10/100 images...
+  Loaded 20/100 images...
+  ...
+✓ Loaded 100 images to GPU
+⏱️  Total time: 0.8765 seconds
+📊 Average time per image: 0.0088 seconds
+🚀 Images per second: 114.09
+
+============================================================
+📊 Performance Comparison
+============================================================
+
+Images processed: 100
+
+Metric               CPU             GPU             Speedup        
+------------------------------------------------------------
+Total time (s)       2.3456          0.8765          2.68x
+Avg time (s)         0.023456        0.008765        2.68x
+Images/sec           42.65           114.09          2.68x
+
+============================================================
+✓ GPU is 2.68x faster than CPU
+============================================================
+```
+
+## What It Does
+
+### CPU Benchmark
+1. Loads all images using OpenCV (`cv2.imread`)
+2. Stores images in system RAM
+3. Times the entire process
+4. Reports statistics
+
+### GPU Benchmark
+1. Loads images with OpenCV
+2. Transfers each image to GPU memory using CuPy
+3. Synchronizes GPU to ensure all transfers complete
+4. Times the entire process
+5. Reports statistics
+
+### Comparison
+- Shows side-by-side performance metrics
+- Calculates speedup factor
+- Highlights which approach is faster
+
+## Requirements
+
+- **Python 3.7+**
+- **OpenCV** (`opencv-python`)
+- **NumPy**
+- **CuPy** (optional, for GPU support)
+- **CUDA-capable GPU** (for GPU benchmarking)
+
+## CUDA Installation
+
+If you don't have CuPy installed:
+
+```bash
+# For CUDA 12.x
+pip install cupy-cuda12x
+
+# For CUDA 11.x
+pip install cupy-cuda11x
+
+# Check your CUDA version
+nvidia-smi
+```
+
+## Notes
+
+- The script automatically detects if GPU is available
+- If CuPy is not installed, only CPU benchmark runs
+- GPU benchmark includes CPU→GPU transfer time
+- Supported formats: PNG, JPG, JPEG, BMP, TIFF
+- Results may vary based on:
+  - Image size and format
+  - GPU model
+  - Number of images
+  - System RAM vs VRAM

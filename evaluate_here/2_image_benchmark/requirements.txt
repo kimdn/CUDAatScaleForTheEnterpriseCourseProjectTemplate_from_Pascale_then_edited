@@ -1,0 +1,4 @@
+Pillow
+opencv-python
+numpy
+cupy-cuda12x  # For GPU support - adjust version based on your CUDA installation
