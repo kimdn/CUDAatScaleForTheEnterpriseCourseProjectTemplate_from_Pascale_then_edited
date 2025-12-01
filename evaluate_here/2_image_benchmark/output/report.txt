@@ -1,0 +1,39 @@
+🔍 Searching for images...
+✓ Found 11 images
+
+
+============================================================
+🖥️  CPU Image Loading Benchmark
+============================================================
+  Loaded 10/11 images...
+
+✓ Loaded 11 images
+⏱️  Total time: 0.1670 seconds
+📊 Average time per image: 0.0152 seconds
+🚀 Images per second: 65.87
+
+============================================================
+🎮 GPU Image Loading Benchmark
+============================================================
+  Loaded 10/11 images...
+
+✓ Loaded 11 images to GPU
+⏱️  Total time: 0.4936 seconds
+📊 Average time per image: 0.0449 seconds
+🚀 Images per second: 22.28
+
+============================================================
+📊 Performance Comparison
+============================================================
+
+Images processed: 11
+
+Metric               CPU             GPU             Speedup        
+------------------------------------------------------------
+Total time (s)       0.1670          0.4936          0.34           x
+Avg time (s)         0.015180        0.044877        0.34           x
+Images/sec           65.87           22.28           0.34           x
+
+============================================================
+⚠️  CPU is 2.96x faster than GPU
+============================================================

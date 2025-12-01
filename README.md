@@ -7,6 +7,7 @@ Benchmark script to compare image loading performance between CPU and GPU.
 ```bash
 # Basic requirements
 pip install opencv-python numpy
+pip install pillow
 
 # For GPU support (requires CUDA)
 pip install cupy-cuda12x  # Replace 12x with your CUDA version (11x, 12x, etc.)

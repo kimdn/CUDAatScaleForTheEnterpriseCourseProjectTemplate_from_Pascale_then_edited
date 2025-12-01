@@ -1,3 +1,0 @@
-rm -rf bin/*
-mkdir -p bin
-/usr/local/cuda/bin/nvcc -std=c++11 -I/usr/local/cuda/include -Iinclude -I/usr/local/cuda/samples/common/inc -I../FreeImage/Dist src/imageRotationNPP.cpp tiff_stubs.c -o bin/imageRotationNPP -L/usr/local/cuda/lib64 -L../FreeImage/Dist -lcudart -lnppc -lnppial -lnppicc -lnppidei -lnppif -lnppig -lnppim -lnppist -lnppisu -lnppitc -lfreeimage
